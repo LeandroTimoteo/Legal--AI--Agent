@@ -20,6 +20,7 @@ if _missing:
 
 from openai import OpenAI
 from agente import classificar_acao
+from chat_context import MAX_CONTEXT_MESSAGES, select_recent_messages
 
 
 # 🔧 Carregar variáveis locais (.env) com prioridade sobre variáveis antigas da sessão
@@ -189,19 +190,21 @@ with st.sidebar:
     
     # Painel de Métricas Rápidas (Dashboard Style)
     st.markdown(f"<p style='font-size:0.75rem; font-weight:700; color:#94A3B8; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;'>{t['metrics_header']}</p>", unsafe_allow_html=True)
+    question_count = sum(message["role"] == "user" for message in st.session_state.messages)
+    context_message_count = len(select_recent_messages(st.session_state.messages))
     col1, col2 = st.columns(2)
     with col1:
         st.markdown(f"""
         <div style="background:rgba(10,25,47,0.6); border:1px solid rgba(74,144,226,0.2); padding:10px 5px; border-radius:8px; text-align:center; box-shadow: 0 4px 6px rgba(0,0,0,0.15);">
-            <div style="font-size:0.65rem; color:#8892B0; text-transform:uppercase; font-weight:600;">{t['metric_time_lbl']}</div>
-            <div style="font-size:1.05rem; font-weight:700; color:#4A90E2; font-family:'Outfit',sans-serif; margin-top:2px;">&lt; 1.2s</div>
+            <div style="font-size:0.65rem; color:#8892B0; text-transform:uppercase; font-weight:600;">{t['metric_questions_lbl']}</div>
+            <div style="font-size:1.05rem; font-weight:700; color:#4A90E2; font-family:'Outfit',sans-serif; margin-top:2px;">{question_count}</div>
         </div>
         """, unsafe_allow_html=True)
     with col2:
         st.markdown(f"""
         <div style="background:rgba(10,25,47,0.6); border:1px solid rgba(74,144,226,0.2); padding:10px 5px; border-radius:8px; text-align:center; box-shadow: 0 4px 6px rgba(0,0,0,0.15);">
-            <div style="font-size:0.65rem; color:#8892B0; text-transform:uppercase; font-weight:600;">{t['metric_precision_lbl']}</div>
-            <div style="font-size:1.05rem; font-weight:700; color:#10B981; font-family:'Outfit',sans-serif; margin-top:2px;">98.4%</div>
+            <div style="font-size:0.65rem; color:#8892B0; text-transform:uppercase; font-weight:600;">{t['metric_context_lbl']}</div>
+            <div style="font-size:1.05rem; font-weight:700; color:#10B981; font-family:'Outfit',sans-serif; margin-top:2px;">{context_message_count}/{MAX_CONTEXT_MESSAGES}</div>
         </div>
         """, unsafe_allow_html=True)
         
@@ -279,8 +282,11 @@ def render_chat_page(t):
 
             # Preparar o histórico limpando metadados internos de dicionários antes de enviar ao modelo
             llm_messages = [{"role": "system", "content": system_instruction}]
-            for msg in st.session_state.messages:
-                llm_messages.append({"role": msg["role"], "content": msg["content"]})
+            chat_history = [
+                {"role": msg["role"], "content": msg["content"]}
+                for msg in st.session_state.messages
+            ]
+            llm_messages.extend(select_recent_messages(chat_history))
 
             try:
                 with st.spinner(t["spinner_msg"]):

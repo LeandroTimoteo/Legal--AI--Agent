@@ -20,8 +20,8 @@
   "error_msg": "⚠️ Erreur lors du traitement de la réponse : ",
   "error_generic": "⚠️ Désolé, je n'ai pas pu traiter votre demande pour le moment. Veuillez réessayer plus tard.",
   "no_response": "⚠️ Aucune réponse reçue du modèle. Veuillez réessayer.",
-  "metrics_header": "Mesures Juridiques",
-  "metric_time_lbl": "Latence",
-  "metric_precision_lbl": "Précision",
+  "metrics_header": "Utilisation de la session",
+  "metric_questions_lbl": "Questions",
+  "metric_context_lbl": "Messages de contexte",
   "system_prompt": "Vous êtes un assistant juridique expérimenté et serviable. Fournissez des informations juridiques précises et concises, mais conseillez toujours à l'utilisateur de consulter un avocat qualifié pour obtenir des conseils spécifiques."
 }

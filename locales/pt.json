@@ -20,8 +20,8 @@
   "error_msg": "⚠️ Erro ao processar resposta: ",
   "error_generic": "⚠️ Desculpe, não consegui processar sua solicitação no momento. Tente novamente mais tarde.",
   "no_response": "⚠️ Não recebi resposta do modelo. Tente novamente.",
-  "metrics_header": "Métricas Jurídicas",
-  "metric_time_lbl": "Latência",
-  "metric_precision_lbl": "Precisão",
+  "metrics_header": "Uso nesta sessão",
+  "metric_questions_lbl": "Perguntas",
+  "metric_context_lbl": "Mensagens no contexto",
   "system_prompt": "Você é um assistente jurídico experiente e prestativo. Forneça informações legais precisas e concisas, mas sempre oriente o usuário a consultar um advogado qualificado para aconselhamento específico."
 }

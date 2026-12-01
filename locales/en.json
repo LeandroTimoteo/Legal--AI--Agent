@@ -20,8 +20,8 @@
   "error_msg": "⚠️ Error processing response: ",
   "error_generic": "⚠️ Sorry, I could not process your request at the moment. Please try again later.",
   "no_response": "⚠️ Did not receive a response from the model. Please try again.",
-  "metrics_header": "Legal Metrics",
-  "metric_time_lbl": "Latency",
-  "metric_precision_lbl": "Precision",
+  "metrics_header": "Session Usage",
+  "metric_questions_lbl": "Questions",
+  "metric_context_lbl": "Context messages",
   "system_prompt": "You are an experienced and helpful legal assistant. Provide accurate and concise legal information, but always advise the user to consult a qualified lawyer for specific advice."
 }
