@@ -12,7 +12,7 @@
   "sys_header": "Système",
   "sys_model": "🤖 **Modèle actif:**",
   "sys_status_online": "En ligne",
-  "clear_btn": "🧹 Effacer l'Historique",
+  "new_chat_btn": "➕ Nouvelle conversation",
   "page_title": "⚖️ Legal AI Agent",
   "page_desc": "Consultez notre assistant juridique intelligent en saisissant votre question.",
   "input_placeholder": "Saisissez votre demande juridique...",

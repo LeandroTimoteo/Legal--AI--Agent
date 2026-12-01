@@ -165,6 +165,11 @@ with st.sidebar:
         <span class="logo-subtitle">{t["subtitle"]}</span>
     </div>
     """, unsafe_allow_html=True)
+
+    if st.button(t["new_chat_btn"], use_container_width=True, type="primary", key="new_chat"):
+        st.session_state.messages = []
+        st.session_state.current_page = "chat"
+        st.rerun()
     
     # Seção de Navegação Estilizada (SaaS style)
     st.markdown(f"<p style='font-size:0.75rem; font-weight:700; color:#94A3B8; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;'>{t['menu_header']}</p>", unsafe_allow_html=True)
@@ -223,11 +228,6 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
     
-    st.write("")
-    if st.button(t["clear_btn"], use_container_width=True, type="secondary"):
-        st.session_state.messages = []
-        st.rerun()
-
 # --- FUNÇÕES DE RENDERIZAÇÃO DAS PÁGINAS ---
 
 def render_chat_page(t):
